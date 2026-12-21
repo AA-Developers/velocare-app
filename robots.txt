@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://velocare-app.netlify.app/sitemap.xml

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloCare — Smart Daily, Health & Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+    <div id="themeBgContainer" class="theme-bg-container"></div>
+    <button id="openGameCenterBtn" class="game-center-corner-btn" style="display: none;">🎮 Velo Game Center</button>
+
+    <div class="zoom-bar">
+        <span>Size:</span>
+        <button id="zoomOutBtn">🔍 -</button>
+        <button id="zoomResetBtn">Reset</button>
+        <button id="zoomInBtn">🔍 +</button>
+        <button id="darkModeBtn">🌙 Dark Theme</button>
+        <button id="resetThemeBtn">🎨 Default</button>
+        <button id="printBtn">🖨️ Print</button>
+        <button id="installAppBtn" class="install-app-btn">📲 INSTALL VELOCARE APP</button>
+    </div>
+
+    <div class="header-box">
+        <div class="logo-box">
+            <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
+                <rect width="100" height="100" rx="24" fill="url(#logoGrad)"/>
+                <path d="M30 52L44 66L72 36" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M75 18L78 25L85 28L78 31L75 38L72 31L65 28L72 25L75 18Z" fill="#FDE047"/>
+                <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="100" y2="100"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+            </svg>
+        </div>
+        <h1>VeloCare</h1>
+        <p>Your Smart Daily, Health & Budget Companion</p>
+    </div>
+    <div id="loginScreen" class="card">
+        <div class="penguin-box">
+            <div class="speech-bubble" id="penguinSpeech">Welcome to VeloCare! 👋</div>
+            <svg width="85" height="85" viewBox="0 0 120 120" fill="none">
+                <ellipse cx="60" cy="68" rx="34" ry="42" fill="#1E293B"/>
+                <ellipse cx="60" cy="73" rx="23" ry="32" fill="#FFFFFF"/>
+                <circle cx="48" cy="48" r="4" fill="#FFFFFF"/><circle cx="72" cy="48" r="4" fill="#FFFFFF"/>
+                <circle cx="49" cy="48" r="2" fill="#0F172A"/><circle cx="71" cy="48" r="2" fill="#0F172A"/>
+                <polygon points="53,55 67,55 60,64" fill="#F59E0B"/>
+                <ellipse cx="47" cy="108" rx="9" ry="5" fill="#F59E0B"/><ellipse cx="73" cy="108" rx="9" ry="5" fill="#F59E0B"/>
+                <ellipse cx="26" cy="70" rx="8" ry="20" transform="rotate(20 26 70)" fill="#1E293B"/>
+                <g class="penguin-wing"><ellipse cx="95" cy="52" rx="8" ry="20" transform="rotate(-45 95 52)" fill="#1E293B"/></g>
+            </svg>
+        </div>
+        <h2 style="text-align:center; margin-top:5px;">Create VeloCare Account</h2>
+        <div class="form-stack">
+            <input type="text" id="usernameInput" placeholder="Enter your username...">
+            <input type="email" id="emailInput" placeholder="Enter your email address...">
+            <input type="password" id="passwordInput" placeholder="Create password (min 4 characters)...">
+            <input type="password" id="confirmPasswordInput" placeholder="Confirm your password...">
+        </div>
+        <p id="loginError" class="error-msg"></p>
+        <button id="loginBtn" class="full-btn">Open VeloCare</button>
+    </div>
+
+    <div id="loginSuccessScreen" class="card login-success-card" style="display: none;">
+        <h2 class="login-success-text">✅ YOU ARE SUCCESSFULLY LOGGED IN</h2>
+        <p id="successUserSubtext" class="subtitle">Opening your VeloCare Planner...</p>
+    </div>
+    <div id="mainApp" style="display: none;">
+        <div class="card user-bar">
+            <div><div id="welcomeUserText">Hello!</div><small id="welcomeEmailText"></small></div>
+            <button id="logoutBtn" class="small-btn">Log Out</button>
+        </div>
+
+        <div class="card">
+            <div class="mini-penguin-bar">
+                <svg class="mini-penguin-svg" id="taskPenguinSvg" width="42" height="42" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="68" rx="34" ry="42" fill="#1E293B"/><ellipse cx="60" cy="73" rx="23" ry="32" fill="#FFF"/>
+                    <circle cx="48" cy="48" r="5" fill="#FFF"/><circle cx="72" cy="48" r="5" fill="#FFF"/>
+                    <circle class="penguin-pupil" cx="49" cy="48" r="2.5" fill="#0F172A"/><circle class="penguin-pupil" cx="71" cy="48" r="2.5" fill="#0F172A"/>
+                    <polygon points="53,55 67,55 60,64" fill="#F59E0B"/>
+                </svg>
+                <div class="mini-penguin-bubble" id="taskPenguinMsg">Type a task — I will generate 10 expert clues!</div>
+            </div>
+            <div class="section-header"><h2>📋 My Tasks <small class="hint">(2-min Focus Timer)</small></h2><button id="readTasksBtn" class="speak-btn">🔊 Read</button></div>
+            <div class="input-row">
+                <select id="taskPriority"><option value="🔴 Urgent">🔴 Urgent</option><option value="🟡 Normal" selected>🟡 Normal</option><option value="🟢 Low">🟢 Low</option></select>
+                <input type="time" id="taskTime">
+            </div>
+            <div class="input-row" style="margin-top: 8px;">
+                <input type="text" id="taskInput" placeholder="Type a task or click for ideas...">
+                <button id="voiceTaskBtn" class="voice-btn">🎤</button><button id="addTaskBtn">Add</button>
+            </div>
+            <div id="quickTasksBox" class="quick-pills" style="display:none;">
+                <button type="button" class="chip-btn" data-task="Drink 2 glasses of water">💧 Drink Water</button>
+                <button type="button" class="chip-btn" data-task="Take morning tablets">💊 Take Tablets</button>
+                <button type="button" class="chip-btn" data-task="Study or read for 30 mins">📚 Study/Read</button>
+            </div>
+            <p id="taskError" class="error-msg"></p>
+            <div id="taskSolutionBox" class="solution-box" style="display:none;">
+                <div id="taskSolutionPreview"></div>
+                <button type="button" id="viewMoreCluesBtn" class="view-more-btn">🔍 View More (All 10 Clues)</button>
+            </div>
+            <ul id="taskList"></ul>
+        </div>
+        <div class="card">
+            <div class="mini-penguin-bar">
+                <svg class="mini-penguin-svg" id="expensePenguinSvg" width="42" height="42" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="68" rx="34" ry="42" fill="#1E293B"/><ellipse cx="60" cy="73" rx="23" ry="32" fill="#FFF"/>
+                    <circle cx="48" cy="48" r="5" fill="#FFF"/><circle cx="72" cy="48" r="5" fill="#FFF"/>
+                    <circle class="penguin-pupil" cx="49" cy="48" r="2.5" fill="#0F172A"/><circle class="penguin-pupil" cx="71" cy="48" r="2.5" fill="#0F172A"/>
+                    <polygon points="53,55 67,55 60,64" fill="#F59E0B"/>
+                </svg>
+                <div class="mini-penguin-bubble" id="expensePenguinMsg">Tracking your budget & world currencies! 💰</div>
+            </div>
+            <div class="section-header"><h2>💰 My Expenses</h2><select id="activeCurrencySelect" class="currency-mini-select"></select></div>
+            <div class="budget-box"><label>Daily <span class="curr-code-label">LKR</span> Limit:</label><input type="number" id="budgetInput" placeholder="5000"><button id="setBudgetBtn" class="small-dark-btn">Set Limit</button></div>
+            <p id="budgetError" class="error-msg"></p>
+            <div class="progress-container"><div id="budgetBar" class="progress-bar"></div></div>
+            <p id="budgetStatusText" class="subtitle">Limit: 5,000 LKR</p>
+            <div class="input-row">
+                <select id="expenseCategory"><option value="🍔 Food">🍔 Food</option><option value="💊 Medicine">💊 Medicine</option><option value="🚌 Travel">🚌 Travel</option><option value="💡 Bills">💡 Bills</option><option value="🛍️ Other">🛍️ Other</option></select>
+                <input type="text" id="expenseName" placeholder="Item name..."><input type="number" id="expenseAmount" placeholder="Amount"><button id="addExpenseBtn">Add</button>
+            </div>
+            <p id="expenseError" class="error-msg"></p>
+            <h3 class="total-banner">Total Spent: <span id="totalAmount">0</span> <span class="curr-code-label">LKR</span></h3>
+            <div id="categorySummary" class="category-grid"></div>
+            <ul id="expenseList"></ul>
+            <div class="converter-box">
+                <h3 style="margin:0 0 8px 0; font-size:16px;">💱 World Currency Converter</h3>
+                <div class="input-row"><input type="number" id="convAmountInput" value="1"><select id="convFromSelect"></select><button type="button" id="swapCurrencyBtn" class="small-dark-btn">⇄</button><select id="convToSelect"></select></div>
+                <div id="convResultBanner" class="conv-result-pill">1 LKR = ...</div>
+            </div>
+        </div>
+        <div class="card health-card">
+            <div class="mini-penguin-bar">
+                <svg class="mini-penguin-svg" id="healthPenguinSvg" width="42" height="42" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="68" rx="34" ry="42" fill="#1E293B"/><ellipse cx="60" cy="73" rx="23" ry="32" fill="#FFF"/>
+                    <circle cx="48" cy="48" r="5" fill="#FFF"/><circle cx="72" cy="48" r="5" fill="#FFF"/>
+                    <circle class="penguin-pupil" cx="49" cy="48" r="2.5" fill="#0F172A"/><circle class="penguin-pupil" cx="71" cy="48" r="2.5" fill="#0F172A"/>
+                    <polygon points="53,55 67,55 60,64" fill="#F59E0B"/>
+                </svg>
+                <div class="mini-penguin-bubble" id="healthPenguinMsg">Set a medicine alarm — 2-min Focus Timer active! 💊</div>
+            </div>
+            <div class="section-header"><h2>💊 Health & Medicine Alarm</h2><button id="stopAlarmBtn" class="delete-btn" style="display:none;">🔕 Stop</button></div>
+            <div class="input-row"><input type="text" id="medNameInput" placeholder="Medicine name..."><input type="text" id="medDoseInput" placeholder="Dose (e.g. 1 Tablet)"></div>
+            <div class="input-row" style="margin-top:8px;"><input type="time" id="medAlarmTime"><input type="number" id="medTimerMins" placeholder="Or in X mins"><button id="addMedBtn" class="health-btn">⏰ Set Alarm</button></div>
+            <p id="medError" class="error-msg"></p>
+            <div id="activeAlarmBanner" class="alarm-banner" style="display:none;"></div>
+            <ul id="medList"></ul>
+        </div>
+
+        <div class="card water-card">
+            <div class="mini-penguin-bar">
+                <svg class="mini-penguin-svg" id="waterPenguinSvg" width="42" height="42" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="68" rx="34" ry="42" fill="#1E293B"/><ellipse cx="60" cy="73" rx="23" ry="32" fill="#FFF"/>
+                    <circle cx="48" cy="48" r="5" fill="#FFF"/><circle cx="72" cy="48" r="5" fill="#FFF"/>
+                    <circle class="penguin-pupil" cx="49" cy="48" r="2.5" fill="#0F172A"/><circle class="penguin-pupil" cx="71" cy="48" r="2.5" fill="#0F172A"/>
+                    <polygon points="53,55 67,55 60,64" fill="#F59E0B"/>
+                </svg>
+                <div class="mini-penguin-bubble" id="waterPenguinMsg">Stay hydrated! 2-min Focus Timer active 💧</div>
+            </div>
+            <div class="section-header"><h2>💧 Daily Water Tracker</h2><button id="resetWaterBtn" class="small-dark-btn">Reset</button></div>
+            <div class="water-goal-box"><label>Daily Goal:</label><select id="waterGoalSelect"><option value="4">1L (4 Glasses)</option><option value="8" selected>2L (8 Glasses)</option><option value="12">3L (12 Glasses)</option><option value="16">4L (16 Glasses)</option></select></div>
+            <div id="waterGoalBadge" class="water-target-pill">🎯 Target: 8 glasses (2L) today!</div>
+            <div class="progress-container"><div id="waterBar" class="progress-bar"></div></div>
+            <p id="waterStatusText" class="subtitle">0 / 8 Glasses (0 ml) — 0%</p>
+            <div class="input-row" style="margin-top:10px;"><button id="addGlassBtn" class="water-btn" style="flex:1;">+ 1 Glass (250ml)</button><button id="addBottleBtn" class="water-btn-alt" style="flex:1;">+ 1 Bottle (500ml)</button></div>
+        </div>
+        <div class="card ai-card">
+            <div class="mini-penguin-bar">
+                <svg class="mini-penguin-svg" id="aiPenguinSvg" width="42" height="42" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="68" rx="34" ry="42" fill="#1E293B"/><ellipse cx="60" cy="73" rx="23" ry="32" fill="#FFF"/>
+                    <circle cx="48" cy="48" r="5" fill="#FFF"/><circle cx="72" cy="48" r="5" fill="#FFF"/>
+                    <circle class="penguin-pupil" cx="49" cy="48" r="2.5" fill="#0F172A"/><circle class="penguin-pupil" cx="71" cy="48" r="2.5" fill="#0F172A"/>
+                    <polygon points="53,55 67,55 60,64" fill="#F59E0B"/>
+                </svg>
+                <div class="mini-penguin-bubble" id="aiPenguinMsg">Ask me anything about your tasks, health, or budget! ✨</div>
+            </div>
+            <div class="section-header"><h2>✨ VeloCare AI Coach</h2><button id="readAiBtn" class="speak-btn">🔊 Listen</button></div>
+            <div class="input-row"><input type="text" id="aiQueryInput" placeholder="Ask AI..."><button id="voiceAiBtn" class="voice-btn">🎤</button><button id="askAiSearchBtn" class="ai-btn">Ask</button></div>
+            <p id="aiError" class="error-msg"></p>
+            <div class="input-row" style="margin-top:8px;"><button id="askAiBtn" class="ai-btn" style="flex:1;">✨ Smart Advice</button><button id="fullReportBtn" class="report-btn" style="flex:1;">📊 Full Report</button></div>
+            <div id="aiReplyBox" class="ai-reply">Hello! Ask a question or click Full Report!</div>
+        </div>
+    </div>
+
+    <div id="fullScreenClueOverlay" class="fullscreen-clue-overlay" style="display: none;">
+        <button id="closeFullScreenClueBtn" class="red-cross-close-btn">✖</button>
+        <div class="fullscreen-clue-content"><h2 id="fullScreenClueTitle">💡 10 Expert Clues</h2><div id="fullScreenClueList" class="clue-list-container"></div></div>
+    </div>
+
+    <div id="gameCenterPage" class="card arcade-card" style="display: none;">
+        <div class="game-center-top-bar">
+            <div class="claimed-coins-box">🪙 Claimed: <strong id="userCoinsDisplay">0</strong> Coins (<span id="dailyCoinsEarnedDisplay">0</span>/100)</div>
+            <button id="backToPlannerBtn" class="small-dark-btn">← Back</button>
+        </div>
+        <h2 style="text-align:center;">🎮 Velo Game Center</h2>
+        <div id="arcadeStage" class="arcade-stage" style="display:none;">
+            <div class="section-header"><h3 id="activeGameTitle">Game</h3><button id="closeGameBtn" class="delete-btn">✖ Close</button></div>
+            <p id="activeGameDesc" class="subtitle"></p><div id="activeGameBody" class="game-body-box"></div>
+        </div>
+        <div class="arcade-two-columns"><div id="gamesLeftCol" class="games-col"></div><div id="gamesRightCol" class="games-col"></div></div>
+    </div>
+
+    <div id="claimRewardToast" class="claim-toast" style="display:none;"><span id="claimToastText">YOU COMPLETED A TASK +2 COINS</span><button id="claimRewardBtn" class="claim-action-btn">CLAIM</button></div>
+    <div id="unlockToast" class="unlock-toast" style="display:none;"></div>
+    <script src="script.js"></script>
+</body>
+</html>
